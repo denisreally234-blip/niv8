@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Ключ подписи: из секрета GitHub (NIV8_KEYSTORE) или из файла keystore/niv8-release.jks.
+// Один и тот же ключ нужен, чтобы новые версии ставились поверх старых без потери объектов.
+def ksFile = file(System.getenv("NIV8_KEYSTORE") ?: "${rootDir}/keystore/niv8-release.jks")
+def ksPass = System.getenv("NIV8_KS_PASS") ?: "niv8-android"
+
+android {
+    namespace 'ru.niv8.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ru.niv8.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 121
+        versionName "1.21"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // сама программа — общая с сайтом: ../../docs/index.html
+    sourceSets {
+        main {
+            assets.srcDirs += ['../../docs']
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword ksPass
+                keyAlias 'niv8'
+                keyPassword ksPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

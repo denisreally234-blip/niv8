@@ -1,0 +1,16 @@
+{
+  "name": "NIV8 — Нивейт",
+  "short_name": "NIV8",
+  "description": "Расчёт асфальтовых работ: площади, слои, тонны, уклоны, 3D",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2b2f33",
+  "theme_color": "#2b2f33",
+  "lang": "ru",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
