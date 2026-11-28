@@ -77,12 +77,14 @@ public class MainActivity extends Activity {
                 if (fileCb != null) fileCb.onReceiveValue(null);
                 fileCb = cb;
                 String[] acc = params.getAcceptTypes();
-                boolean image = acc != null && acc.length > 0 && acc[0] != null && acc[0].startsWith("image");
+                String a0 = (acc != null && acc.length > 0 && acc[0] != null) ? acc[0] : "";
+                boolean image = a0.startsWith("image");
+                boolean pdf = a0.contains("pdf");
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType(image ? "image/*" : "*/*");   // .niv8 не имеет MIME-типа — показываем все файлы
+                i.setType(image ? "image/*" : pdf ? "application/pdf" : "*/*");   // .niv8 не имеет MIME-типа — показываем все файлы
                 try {
-                    startActivityForResult(Intent.createChooser(i, image ? "Фото" : "Файл объекта"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(i, image ? "Фото" : pdf ? "PDF проекта" : "Файл объекта"), REQ_FILE);
                 } catch (ActivityNotFoundException e) {
                     fileCb = null;
                     return false;
