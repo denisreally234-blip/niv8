@@ -15,7 +15,7 @@ android {
         applicationId 'ru.niv8.app'
         minSdk 24
         targetSdk 34
-        versionCode 126
+        versionCode 127
         versionName "1.26"
     }
 
