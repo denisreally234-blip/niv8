@@ -54,6 +54,7 @@ jobs:
           path: NIV8.apk
 
       - name: Выпуск (ссылка для телефона)
+        if: env.NIV8_KEYSTORE != ''
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.V }}
