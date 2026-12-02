@@ -1,0 +1,6 @@
+{
+ "version": "1.47",
+ "setup": "https://github.com/denisreally234-blip/niv8/releases/download/v1.47/NIV8-Setup.exe",
+ "apk": "https://github.com/denisreally234-blip/niv8/releases/download/v1.47/NIV8.apk",
+ "notes": "Программа для Windows: установка, свои объекты у каждого пользователя, обновление одной кнопкой."
+}
