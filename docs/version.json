@@ -1,6 +1,6 @@
 {
- "version": "1.47",
- "setup": "https://github.com/denisreally234-blip/niv8/releases/download/v1.47/NIV8-Setup.exe",
- "apk": "https://github.com/denisreally234-blip/niv8/releases/download/v1.47/NIV8.apk",
- "notes": "Программа для Windows: установка, свои объекты у каждого пользователя, обновление одной кнопкой."
+ "version": "1.48",
+ "setup": "https://github.com/denisreally234-blip/niv8/releases/download/v1.48/NIV8-Setup.exe",
+ "apk": "https://github.com/denisreally234-blip/niv8/releases/download/v1.48/NIV8.apk",
+ "notes": "Тип сразу при выборе: асфальт А1/А2/Б1…, бордюр, фреза, тротуар — объёмы и тонны считаются по нему."
 }
